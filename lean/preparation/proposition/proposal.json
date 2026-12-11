@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(\\Sigma\\) be a finite alphabet and let \\(u,v\\in\\Sigma^*\\) be arbitrary words.",
+      "id": "alphabet-and-ordered-words",
+      "lean_fragment": "  ∀ (α : Type), Finite α → ∀ u v : List α,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let \\(\\Sigma\\) be a finite alphabet and let \\(u,v\\in\\Sigma^*\\) be arbitrary words. For each positive integer \\(k\\), let \\(\\operatorname{Ins}_k(u,v)\\) be the set of words \\(w\\) obtained by inserting \\(u\\) into \\(v\\) in one operation. Membership means that there are factors \\(x_1,\\ldots,x_{k+1},y_1,\\ldots,y_k\\in\\Sigma^*\\) satisfying\n\n$$\n\\begin{aligned}\nx_1 x_2 \\cdots x_{k+1} &= v,\\\\\ny_1 y_2 \\cdots y_k &= u,\\\\\nx_1 y_1 x_2 y_2 \\cdots x_k y_k x_{k+1} &= w.\n\\end{aligned}\n$$\n\nEach factor may be empty.",
+      "id": "single-insertion-factorization",
+      "lean_fragment": "    let hasFactorization : Nat → List α → Prop := fun k w =>\n      ∃ (pieces : List (List α × List α)) (tail : List α),\n        pieces.length = k ∧\n        (pieces.map Prod.snd).flatten = u ∧\n        (pieces.map Prod.fst).flatten ++ tail = v ∧\n        (pieces.map (fun piece => piece.1 ++ piece.2)).flatten ++ tail = w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let \\(S(u,v)=\\bigcup_{k\\ge 1}\\operatorname{Ins}_k(u,v)\\) be the shuffle of \\(u\\) and \\(v\\).",
+      "id": "ordinary-shuffle-domain",
+      "lean_fragment": "    let degreeSpectrum : Set Nat :=\n      {k | 1 ≤ k ∧ ∃ w : List α, hasFactorization k w ∧\n        ∀ j : Nat, 1 ≤ j → j < k → ¬ hasFactorization j w}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For \\(w\\in S(u,v)\\), take the minimum over all admissible factorizations of \\(w\\) for this same ordered pair. The minimum insertion degree and its spectrum are\n\n$$\nd_{u,v}(w)=\\min\\left\\{k\\ge 1 \\mid w\\in\\operatorname{Ins}_k(u,v)\\right\\},\n\\qquad\nD(u,v)=\\left\\{d_{u,v}(w)\\mid w\\in S(u,v)\\right\\}.\n$$",
+      "id": "minimum-degree-and-spectrum",
+      "lean_fragment": "    let degreeSpectrum : Set Nat :=\n      {k | 1 ≤ k ∧ ∃ w : List α, hasFactorization k w ∧\n        ∀ j : Nat, 1 ≤ j → j < k → ¬ hasFactorization j w}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture states that \\(D(u,v)\\) is an initial interval of the positive integers for every such pair. Equivalently,\n\n$$\n\\forall r,q\\in\\mathbb{N}_{>0},\\quad\n\\bigl(r\\in D(u,v)\\ \\land\\ q\\le r\\bigr)\\ \\Longrightarrow\\ q\\in D(u,v).\n$$",
+      "id": "downward-closure-of-positive-degrees",
+      "lean_fragment": "    ∀ r : Nat, r ∈ degreeSpectrum →\n      ∀ q : Nat, 1 ≤ q → q ≤ r → q ∈ degreeSpectrum",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ea926295197f405439a3df2e87c855390bc7e743",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the conjecture for every finite alphabet and every ordered pair of words. It defines spectrum membership using an output witness and by excluding all factorizations of that output at smaller positive degrees.",
+      "credit": "Charles E. Hughes posed conjecture two in section eleven of his August twenty twenty-six preprint. In theorem nine of the same section he proved the case where the inserted word is a power of a single letter.",
+      "motivation": "A single shuffle output can have several legal factorizations for the same ordered pair of words. Hughes asks whether the resulting minimum insertion degrees fill every positive degree up to any attained degree.",
+      "statement": "Let \\(\\Sigma\\) be a finite alphabet and let \\(u,v\\in\\Sigma^*\\) be arbitrary words. For each positive integer \\(k\\), let \\(\\operatorname{Ins}_k(u,v)\\) be the set of words \\(w\\) obtained by inserting \\(u\\) into \\(v\\) in one operation. Membership means that there are factors \\(x_1,\\ldots,x_{k+1},y_1,\\ldots,y_k\\in\\Sigma^*\\) satisfying\n\n$$\n\\begin{aligned}\nx_1 x_2 \\cdots x_{k+1} &= v,\\\\\ny_1 y_2 \\cdots y_k &= u,\\\\\nx_1 y_1 x_2 y_2 \\cdots x_k y_k x_{k+1} &= w.\n\\end{aligned}\n$$\n\nEach factor may be empty. Let \\(S(u,v)=\\bigcup_{k\\ge 1}\\operatorname{Ins}_k(u,v)\\) be the shuffle of \\(u\\) and \\(v\\). For \\(w\\in S(u,v)\\), take the minimum over all admissible factorizations of \\(w\\) for this same ordered pair. The minimum insertion degree and its spectrum are\n\n$$\nd_{u,v}(w)=\\min\\left\\{k\\ge 1 \\mid w\\in\\operatorname{Ins}_k(u,v)\\right\\},\n\\qquad\nD(u,v)=\\left\\{d_{u,v}(w)\\mid w\\in S(u,v)\\right\\}.\n$$\n\nThe conjecture states that \\(D(u,v)\\) is an initial interval of the positive integers for every such pair. Equivalently,\n\n$$\n\\forall r,q\\in\\mathbb{N}_{>0},\\quad\n\\bigl(r\\in D(u,v)\\ \\land\\ q\\le r\\bigr)\\ \\Longrightarrow\\ q\\in D(u,v).\n$$",
+      "title": "Hughes’s Singleton Insertion-Degree No-Gap Conjecture"
+    },
+    "zh": {
+      "contribution": "冻结命题对每个有限字母表上的任意有序词对作全称量化。谱成员由一个输出词见证，同时要求该输出词在每个更小正度数下均无合法分解。",
+      "credit": "查尔斯·休斯在二〇二六年八月预印本的第十一节提出猜想二，并在同节的定理九证明了源词为单个字母的幂的情形。",
+      "motivation": "固定源词和基底词后，同一个洗牌结果可能有多种合法分解。休斯询问，已经实现的任一最小插入度数以下，每个正度数能否也作为同一词对的最小插入度数实现。",
+      "statement": "设 \\(\\Sigma\\) 为有限字母表，\\(u,v\\in\\Sigma^*\\) 为任意两词。对每个正整数 \\(k\\)，令 \\(\\operatorname{Ins}_k(u,v)\\) 为将 \\(u\\) 单次插入 \\(v\\) 所得的词 \\(w\\) 的集合。属于该集合意味着存在因子 \\(x_1,\\ldots,x_{k+1},y_1,\\ldots,y_k\\in\\Sigma^*\\)，满足\n\n$$\n\\begin{aligned}\nx_1 x_2 \\cdots x_{k+1} &= v,\\\\\ny_1 y_2 \\cdots y_k &= u,\\\\\nx_1 y_1 x_2 y_2 \\cdots x_k y_k x_{k+1} &= w.\n\\end{aligned}\n$$\n\n每个因子都可为空词。令 \\(S(u,v)=\\bigcup_{k\\ge 1}\\operatorname{Ins}_k(u,v)\\) 为 \\(u\\) 和 \\(v\\) 的洗牌集合。对 \\(w\\in S(u,v)\\)，在固定有序词对下的所有符合上述条件的分解中取最小度数。其最小插入度数及相应的度数谱为\n\n$$\nd_{u,v}(w)=\\min\\left\\{k\\ge 1 \\mid w\\in\\operatorname{Ins}_k(u,v)\\right\\},\n\\qquad\nD(u,v)=\\left\\{d_{u,v}(w)\\mid w\\in S(u,v)\\right\\}.\n$$\n\n猜想断言，对每一对这样的词，\\(D(u,v)\\) 都是正整数的初始区间。等价地，\n\n$$\n\\forall r,q\\in\\mathbb{N}_{>0},\\quad\n\\bigl(r\\in D(u,v)\\ \\land\\ q\\le r\\bigr)\\ \\Longrightarrow\\ q\\in D(u,v).\n$$",
+      "title": "休斯的单词对插入度数无间隙猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-205828-2C13-HughesSingletonInsertionDegreeNoGapConjecture",
+  "review_scope": {
+    "boundary_cases": "Either input and all individual factors may be empty. Degree one remains a valid degree, and if either input is empty the only output is the other input and its minimum degree is one.",
+    "correspondence": {
+      "conclusion": "For each attained minimum degree, every positive degree up to that degree is also attained, with its own witness for the same pair.",
+      "correspondence": "Word lists and paired factors represent the three concatenation equations. A witnessed positive degree with all smaller positive degrees excluded is exactly a minimum, and the final implication states downward closure.",
+      "definitions": "Section two specifies one insertion and the union giving ordinary shuffle. Section eleven defines the minimum positive degree and the spectrum, then specializes to languages with a single word each.",
+      "hypotheses": "The alphabet is finite, the ordered source and base words are arbitrary, insertion degrees are positive and each factor is allowed to be empty.",
+      "reviewer": "site-review-odq9eRR2KQk-6x_ZjmGEdWX9D0hR9yfj4OWgIGWP6jw",
+      "scope": "The review covers the full singleton conjecture as independently posed by Hughes. Theorem nine covers the single-letter-power source case. Section fourteen repeats the singleton conjecture and also asks about a finite-language implication.",
+      "source_statement": "Charles E. Hughes explicitly asks for the initial-interval property of the singleton insertion-degree spectrum in conjecture two, section eleven, page nine of the fixed preprint."
+    },
+    "dependencies": "The frozen target uses Mathlib list operations, sets and natural-number order. Its only research-source dependencies are the insertion and shuffle definitions in section two and the singleton spectrum and conjecture in section eleven.",
+    "domains": "The finite type is the alphabet and its lists are the words. Positive degrees are represented by natural numbers with a lower bound of one.",
+    "nonvacuity": "With one factor pair, an empty first entry, the inserted word as the second entry and the base word as tail, the concatenation witnesses degree one for every pair.",
+    "preparer": "site-publication-ea926295197f405439a3df2e87c855390bc7e743",
+    "reviewer": "site-review-odq9eRR2KQk-6x_ZjmGEdWX9D0hR9yfj4OWgIGWP6jw",
+    "source_sha256": "11545b23bb40b85efd75825ca9a714beb722d3c0056fa525c21b602d6d8f28a9",
+    "target_digest": "3757cd09cc5e07b6c92212ffa71e25fd6fe1cd936c186b5a535001c7ce0d77cc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Charles E. Hughes"
+    ],
+    "locator": "Section Eleven, page nine, Conjecture Two, Singleton No-Gap Conjecture",
+    "path": "README.md",
+    "prior_credit": "Charles E. Hughes posed the conjecture and proved the case where the inserted word is a power of one letter in Theorem Nine of the same paper.",
+    "revision": "ea926295197f405439a3df2e87c855390bc7e743",
+    "sha256": "11545b23bb40b85efd75825ca9a714beb722d3c0056fa525c21b602d6d8f28a9"
+  },
+  "source_digest": "11545b23bb40b85efd75825ca9a714beb722d3c0056fa525c21b602d6d8f28a9",
+  "sources": {
+    "README.md": {
+      "sha256": "11545b23bb40b85efd75825ca9a714beb722d3c0056fa525c21b602d6d8f28a9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (α : Type), Finite α → ∀ u v : List α,\n    let hasFactorization : Nat → List α → Prop := fun k w =>\n      ∃ (pieces : List (List α × List α)) (tail : List α),\n        pieces.length = k ∧\n        (pieces.map Prod.snd).flatten = u ∧\n        (pieces.map Prod.fst).flatten ++ tail = v ∧\n        (pieces.map (fun piece => piece.1 ++ piece.2)).flatten ++ tail = w\n    let degreeSpectrum : Set Nat :=\n      {k | 1 ≤ k ∧ ∃ w : List α, hasFactorization k w ∧\n        ∀ j : Nat, 1 ≤ j → j < k → ¬ hasFactorization j w}\n    ∀ r : Nat, r ∈ degreeSpectrum →\n      ∀ q : Nat, 1 ≤ q → q ≤ r → q ∈ degreeSpectrum\n",
+    "state": "preparing",
+    "target_digest": "3757cd09cc5e07b6c92212ffa71e25fd6fe1cd936c186b5a535001c7ce0d77cc"
+  },
+  "target_id": "proposition"
+}
