@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-205828-2C13-HughesSingletonInsertionDegreeNoGapConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(\\Sigma\\) be a finite alphabet and let \\(u,v\\in\\Sigma^*\\) be arbitrary words. For each positive integer \\(k\\), let \\(\\operatorname{Ins}_k(u,v)\\) be the set of words \\(w\\) obtained by inserting \\(u\\) into \\(v\\) in one operation. Membership means that there are factors \\(x_1,\\ldots,x_{k+1},y_1,\\ldots,y_k\\in\\Sigma^*\\) satisfying\n\n$$\n\\begin{aligned}\nx_1 x_2 \\cdots x_{k+1} &= v,\\\\\ny_1 y_2 \\cdots y_k &= u,\\\\\nx_1 y_1 x_2 y_2 \\cdots x_k y_k x_{k+1} &= w.\n\\end{aligned}\n$$\n\nEach factor may be empty. Let \\(S(u,v)=\\bigcup_{k\\ge 1}\\operatorname{Ins}_k(u,v)\\) be the shuffle of \\(u\\) and \\(v\\). For \\(w\\in S(u,v)\\), take the minimum over all admissible factorizations of \\(w\\) for this same ordered pair. The minimum insertion degree and its spectrum are\n\n$$\nd_{u,v}(w)=\\min\\left\\{k\\ge 1 \\mid w\\in\\operatorname{Ins}_k(u,v)\\right\\},\n\\qquad\nD(u,v)=\\left\\{d_{u,v}(w)\\mid w\\in S(u,v)\\right\\}.\n$$\n\nThe conjecture states that \\(D(u,v)\\) is an initial interval of the positive integers for every such pair. Equivalently,\n\n$$\n\\forall r,q\\in\\mathbb{N}_{>0},\\quad\n\\bigl(r\\in D(u,v)\\ \\land\\ q\\le r\\bigr)\\ \\Longrightarrow\\ q\\in D(u,v).\n$$",
+          "title": "Hughes’s Singleton Insertion-Degree No-Gap Conjecture",
+          "value": "The conjecture asks whether every positive degree below an attained minimum is itself attained for the same ordered pair of words. It isolates the ambiguity among factorizations of the same shuffle output for a fixed pair."
+        },
+        "zh": {
+          "statement": "设 \\(\\Sigma\\) 为有限字母表，\\(u,v\\in\\Sigma^*\\) 为任意两词。对每个正整数 \\(k\\)，令 \\(\\operatorname{Ins}_k(u,v)\\) 为将 \\(u\\) 单次插入 \\(v\\) 所得的词 \\(w\\) 的集合。属于该集合意味着存在因子 \\(x_1,\\ldots,x_{k+1},y_1,\\ldots,y_k\\in\\Sigma^*\\)，满足\n\n$$\n\\begin{aligned}\nx_1 x_2 \\cdots x_{k+1} &= v,\\\\\ny_1 y_2 \\cdots y_k &= u,\\\\\nx_1 y_1 x_2 y_2 \\cdots x_k y_k x_{k+1} &= w.\n\\end{aligned}\n$$\n\n每个因子都可为空词。令 \\(S(u,v)=\\bigcup_{k\\ge 1}\\operatorname{Ins}_k(u,v)\\) 为 \\(u\\) 和 \\(v\\) 的洗牌集合。对 \\(w\\in S(u,v)\\)，在固定有序词对下的所有符合上述条件的分解中取最小度数。其最小插入度数及相应的度数谱为\n\n$$\nd_{u,v}(w)=\\min\\left\\{k\\ge 1 \\mid w\\in\\operatorname{Ins}_k(u,v)\\right\\},\n\\qquad\nD(u,v)=\\left\\{d_{u,v}(w)\\mid w\\in S(u,v)\\right\\}.\n$$\n\n猜想断言，对每一对这样的词，\\(D(u,v)\\) 都是正整数的初始区间。等价地，\n\n$$\n\\forall r,q\\in\\mathbb{N}_{>0},\\quad\n\\bigl(r\\in D(u,v)\\ \\land\\ q\\le r\\bigr)\\ \\Longrightarrow\\ q\\in D(u,v).\n$$",
+          "title": "休斯的单词对插入度数无间隙猜想",
+          "value": "猜想询问，对于固定有序词对，低于任一已实现的最小度数的正整数能否也作为最小度数实现。它考察同一词对的同一洗牌结果可以有多种分解时，度数谱是否仍连续。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Charles E. Hughes"
+        ],
+        "locator": "Section Eleven, page nine, Conjecture Two, Singleton No-Gap Conjecture",
+        "path": "README.md",
+        "prior_credit": "Charles E. Hughes posed the conjecture and proved the case where the inserted word is a power of one letter in Theorem Nine of the same paper.",
+        "revision": "ea926295197f405439a3df2e87c855390bc7e743",
+        "sha256": "11545b23bb40b85efd75825ca9a714beb722d3c0056fa525c21b602d6d8f28a9"
+      },
+      "state": "preparing",
+      "target_digest": "3757cd09cc5e07b6c92212ffa71e25fd6fe1cd936c186b5a535001c7ce0d77cc"
+    }
+  }
 }
