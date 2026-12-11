@@ -24,6 +24,30 @@
           "value": "猜想询问，对于固定有序词对，低于任一已实现的最小度数的正整数能否也作为最小度数实现。它考察同一词对的同一洗牌结果可以有多种分解时，度数谱是否仍连续。"
         }
       },
+      "review": {
+        "boundary_cases": "Either input and all individual factors may be empty. Degree one remains a valid degree, and if either input is empty the only output is the other input and its minimum degree is one.",
+        "correspondence": {
+          "conclusion": "For each attained minimum degree, every positive degree up to that degree is also attained, with its own witness for the same pair.",
+          "correspondence": "Word lists and paired factors represent the three concatenation equations. A witnessed positive degree with all smaller positive degrees excluded is exactly a minimum, and the final implication states downward closure.",
+          "definitions": "Section two specifies one insertion and the union giving ordinary shuffle. Section eleven defines the minimum positive degree and the spectrum, then specializes to languages with a single word each.",
+          "hypotheses": "The alphabet is finite, the ordered source and base words are arbitrary, insertion degrees are positive and each factor is allowed to be empty.",
+          "reviewer": "site-review-odq9eRR2KQk-6x_ZjmGEdWX9D0hR9yfj4OWgIGWP6jw",
+          "scope": "The review covers the full singleton conjecture as independently posed by Hughes. Theorem nine covers the single-letter-power source case. Section fourteen repeats the singleton conjecture and also asks about a finite-language implication.",
+          "source_statement": "Charles E. Hughes explicitly asks for the initial-interval property of the singleton insertion-degree spectrum in conjecture two, section eleven, page nine of the fixed preprint."
+        },
+        "dependencies": "The frozen target uses Mathlib list operations, sets and natural-number order. Its only research-source dependencies are the insertion and shuffle definitions in section two and the singleton spectrum and conjecture in section eleven.",
+        "domains": "The finite type is the alphabet and its lists are the words. Positive degrees are represented by natural numbers with a lower bound of one.",
+        "evidence": {
+          "audit_sha256": "313096fb72bc2e06ffb55c918209bd70e9b73454275d6042eb254c97a6d9ed0b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "422adcfe5bcc6d3f59ca804e787da04d466b11bd2138750585536fa91b583131"
+        },
+        "nonvacuity": "With one factor pair, an empty first entry, the inserted word as the second entry and the base word as tail, the concatenation witnesses degree one for every pair.",
+        "preparer": "site-publication-ea926295197f405439a3df2e87c855390bc7e743",
+        "reviewer": "site-review-odq9eRR2KQk-6x_ZjmGEdWX9D0hR9yfj4OWgIGWP6jw",
+        "source_sha256": "11545b23bb40b85efd75825ca9a714beb722d3c0056fa525c21b602d6d8f28a9",
+        "target_digest": "3757cd09cc5e07b6c92212ffa71e25fd6fe1cd936c186b5a535001c7ce0d77cc"
+      },
       "source": {
         "authors": [
           "Charles E. Hughes"
@@ -34,7 +58,7 @@
         "revision": "ea926295197f405439a3df2e87c855390bc7e743",
         "sha256": "11545b23bb40b85efd75825ca9a714beb722d3c0056fa525c21b602d6d8f28a9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3757cd09cc5e07b6c92212ffa71e25fd6fe1cd936c186b5a535001c7ce0d77cc"
     }
   }
