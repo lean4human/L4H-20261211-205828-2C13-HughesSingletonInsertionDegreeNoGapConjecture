@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty alphabet permits only the empty word. A nonempty alphabet still permits either word, or both, to be empty.",
+      "clause": "alphabet-and-ordered-words",
+      "conclusion": "The conjecture applies to the spectrum for every ordered choice of the inserted word and the base word on such an alphabet.",
+      "definitions": "The type elements are the alphabet symbols. A list is a word in the free monoid, with the empty list as its identity.",
+      "dependencies": "The list domain and the finiteness predicate come from Mathlib. A finite alphabet can always be represented by a finite type in the stated universe.",
+      "hypotheses": "The alphabet is finite. Each of the two arbitrary words may be empty independently, and the word positions give the pair its order.",
+      "nonvacuity": "Every alphabet has the empty list. Finite alphabets include alphabets with two or more symbols, so genuinely multiletter words are in scope.",
+      "quantifiers": "The universal alphabet variable is outermost. The two word variables range independently over all finite lists on that same alphabet.",
+      "scope_and_credit": "Hughes fixes the finite alphabet in section two and states the unrestricted word quantifiers in section eleven, conjecture two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty source factors, empty base factors and an empty final base factor are permitted. At degree one a single source block is inserted between two base factors.",
+      "clause": "single-insertion-factorization",
+      "conclusion": "The three concatenation equations give exactly the finite factorization of the two inputs and the one resulting interleaved output.",
+      "definitions": "The first entries and terminal factor give the base concatenation, the second entries give the source concatenation, and each pair is read first entry then second entry for the output.",
+      "dependencies": "The helper uses the standard list operations for length, mapping, flattening and concatenation. Its pairs record base factors before the corresponding source factors.",
+      "hypotheses": "Each pair consists of two words on the alphabet. The pair count equals the tested degree, which is required to be positive wherever the degree is used for the spectrum.",
+      "nonvacuity": "At degree one choose the entire inserted word as the second entry of one pair, choose its first entry empty, and choose the entire base word as the tail.",
+      "quantifiers": "At each tested degree and output, the witness supplies one ordered sequence of factor pairs together with a final base factor.",
+      "scope_and_credit": "The factorization represents the singleton-language specialization of Hughes’s definition of positive degree insertion in section two, page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive degrees start at one, including for the empty output. Empty words and factors are present under the same word-domain conventions.",
+      "clause": "ordinary-shuffle-domain",
+      "conclusion": "Each output admitted into a spectrum witness is a shuffle output. For every shuffle output the set of admissible positive natural degrees has a least element.",
+      "definitions": "The ordinary shuffle is the union of the sets of outputs of single insertion over positive degrees. A factorization at a positive degree certifies membership in that union.",
+      "dependencies": "The Lean definition expresses the union through positive-degree factorization witnesses. The well-ordering of the natural numbers justifies the least-degree reading.",
+      "hypotheses": "The underlying words are fixed throughout this test. The factorization uses the same source and base pair at every candidate degree.",
+      "nonvacuity": "Concatenating the inserted word and the base word gives a shuffle member with an admissible degree of one for every ordered pair.",
+      "quantifiers": "For a fixed ordered pair and a fixed output, shuffle membership ranges over all positive insertion degrees for which that output has a factorization.",
+      "scope_and_credit": "Hughes identifies ordinary shuffle as the full union in section two and uses it as the domain of the degree function in section eleven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree one the lower positive range is empty. The possible use of empty factors at a larger degree leaves all lower-degree tests in force.",
+      "clause": "minimum-degree-and-spectrum",
+      "conclusion": "Membership in the spectrum means that some shuffle word has that minimum insertion degree. The witness is existential for each spectrum member.",
+      "definitions": "The attained degree clause and the exclusion of every smaller positive degree together express exactly that the candidate is the minimum.",
+      "dependencies": "The factorization predicate stays fixed at the given source and base. Natural-number order encodes minimization over all their admissible interleavings of a word.",
+      "hypotheses": "The candidate degree is positive and the output has an admissible factorization at that degree. Each lower-degree test assumes positivity and strict inequality.",
+      "nonvacuity": "The concatenated output has a factorization at degree one and there is no smaller positive degree, so every spectrum contains one.",
+      "quantifiers": "A candidate spectrum degree has a witness output. Every smaller positive degree is tested for that very output with the same ordered inputs.",
+      "scope_and_credit": "Section eleven, page eight defines the language spectrum and then specializes it to singleton languages. Both parts are reflected in this definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The upper endpoint is included. Degree one is the least possible endpoint, and the same claim applies when the spectrum reduces to the singleton containing one.",
+      "clause": "downward-closure-of-positive-degrees",
+      "conclusion": "The result asserts membership of the lower degree in the same spectrum. Its membership may use an output word chosen for that lower degree.",
+      "definitions": "The condition is downward closure of the attained minimum spectrum inside the positive integers. It gives the initial-interval formulation in the paper.",
+      "dependencies": "The conclusion uses the minimum-degree spectrum from the preceding definition. A positive domain and the attained degree one give the equivalence with an initial interval.",
+      "hypotheses": "The antecedent requires the upper degree to belong to the spectrum. The lower degree satisfies a positive lower bound and is no greater than the upper degree.",
+      "nonvacuity": "Degree one is attained by insertion as a single block for each pair. The implication is tested for every attained upper degree, with the lower witness allowed to vary.",
+      "quantifiers": "For each ordered word pair, every attained natural degree is tested against every natural degree that lies between one and that attained degree inclusive.",
+      "scope_and_credit": "This is the positive direction of the proposition Charles E. Hughes poses as conjecture two, with the same order of insertion and unrestricted word range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "422adcfe5bcc6d3f59ca804e787da04d466b11bd2138750585536fa91b583131",
+  "repository": "lean4human/L4H-20261211-205828-2C13-HughesSingletonInsertionDegreeNoGapConjecture",
+  "reviewer_operation": "site-review-odq9eRR2KQk-6x_ZjmGEdWX9D0hR9yfj4OWgIGWP6jw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five source clauses account for the complete conjecture. They cover the finite alphabet and arbitrary ordered words, the three concatenation equations and allowance of empty factors, the shuffle domain over all positive degrees, the minimum per output and corresponding spectrum, and the positive downward-closure statement. Each formula and hypothesis in the frozen manuscript maps to these clauses. Degree one is attained for every pair by concatenation, which makes the positive downward-closure condition equivalent to the initial-interval claim in the original conjecture.",
+  "source_digest": "11545b23bb40b85efd75825ca9a714beb722d3c0056fa525c21b602d6d8f28a9",
+  "target_id": "proposition"
+}
